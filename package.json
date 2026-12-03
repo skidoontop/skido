@@ -1,0 +1,16 @@
+{
+  "name": "skido-phantom-v20",
+  "version": "20.0.0",
+  "description": "SKIDO PHANTOM v20.0 Omni-Regime High-WR Flip Engine Android APK",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

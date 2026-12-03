@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SKIDO PHANTOM" />
+  <title>SKIDO PHANTOM v20.0 — Omni-Regime High-WR Flip Engine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050507',
+            surface: '#0b0b10',
+            elevated: '#12121a',
+            crimson: '#ff1e42',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; max-width: 100vw; overflow-x: hidden;
+      background: #050507; color: #f4f4f5; font-family: 'Inter', sans-serif;
+    }
+    body {
+      background-image:
+        radial-gradient(ellipse 68% 30% at 50% -10%, rgba(255, 30, 66, 0.14), transparent 70%);
+    }
+    .num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .glass {
+      background: #0b0b10;
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      box-shadow: 0 14px 36px -20px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    .glass-crimson {
+      background: linear-gradient(180deg, #15090d 0%, #0b0b10 100%);
+      border: 1px solid rgba(255, 30, 66, 0.30);
+      box-shadow: 0 16px 40px -22px rgba(255, 30, 66, 0.25), inset 0 1px 0 rgba(255, 77, 109, 0.08);
+    }
+    .btn-crimson {
+      background: #ff1e42; color: #ffffff; transition: all 0.15s ease;
+    }
+    .btn-crimson:hover { background: #ff3858; }
+    .btn-emerald {
+      background: #10b981; color: #04130d; transition: all 0.15s ease;
+    }
+    .btn-emerald:hover { background: #34d399; }
+    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#ff1e42]/30 selection:text-white">
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#050507]/95 backdrop-blur-xl border-b border-white/[0.065]">
+    <div class="max-w-[1620px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#ff1e42] flex items-center justify-center font-display font-extrabold text-xs text-white flex-shrink-0">
+          SK
+        </div>
+        <div class="leading-tight min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">SKIDO <span class="text-[#ff1e42]">PHANTOM</span></span>
+            <span class="num text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#ff1e42]/15 text-[#ff4d6d] border border-[#ff1e42]/35">v20.0 OMNI</span>
+            <span id="connPill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+              <span id="connDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="connTxt">SIM TURBO</span>
+            </span>
+          </div>
+          <div class="text-[10px] text-zinc-500 hidden sm:block num">
+            3-Regime Omni Brain &bull; Early Green-Lock Shield &bull; +3x Winner Pyramid &bull; Atomic &lt;25ms Flip
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-surface border border-white/[0.06]">
+        <button type="button" data-tab="terminal" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Terminal</button>
+        <button type="button" data-tab="strategy" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Flip Strategy</button>
+        <button type="button" data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Analytics</button>
+        <button type="button" data-tab="bridge" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">MT5 Bridge</button>
+      </nav>
+
+      <!-- Account & Start/Stop Control -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-surface border border-white/[0.06] num">
+          <div class="leading-none">
+            <div class="text-[9px] text-zinc-500">BALANCE</div>
+            <div id="hdrBalance" class="text-xs font-bold text-white mt-0.5">$100.00</div>
+          </div>
+          <div class="h-5 w-[1px] bg-white/[0.08]"></div>
+          <div class="leading-none">
+            <div class="text-[9px] text-zinc-500">EQUITY</div>
+            <div id="hdrEquity" class="text-xs font-bold text-emerald-400 mt-0.5">$100.00</div>
+          </div>
+          <div class="h-5 w-[1px] bg-white/[0.08]"></div>
+          <div class="leading-none">
+            <div class="text-[9px] text-zinc-500">DAILY PNL</div>
+            <div id="hdrDailyPnl" class="text-xs font-bold text-emerald-400 mt-0.5">+$0.00</div>
+          </div>
+        </div>
+
+        <button id="btnToggleBot" type="button" class="btn-emerald px-3.5 py-2 rounded-xl num text-xs font-extrabold tracking-wide">
+          START BOT
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Status Ribbon -->
+    <div class="border-t border-white/[0.045] bg-[#08080c]">
+      <div class="max-w-[1620px] mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 num text-[11px]">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="assetBadge" class="font-bold text-white">XAUUSDm</span>
+          <span id="liveBidAsk" class="text-zinc-300">3680.00 / 3680.10</span>
+          <span id="liveSpread" class="text-zinc-500">SP 0.10</span>
+          <span class="h-3 w-[1px] bg-white/10 hidden sm:inline-block"></span>
+          <span id="regimeBadge" class="px-2 py-0.5 rounded bg-white/[0.05] text-zinc-300 text-[10px] font-bold">TREND | M5:FLAT</span>
+        </div>
+
+        <div class="flex-1 sm:flex-initial px-3 py-1 rounded-lg bg-surface border border-[#ff1e42]/30 text-zinc-200 font-semibold truncate max-w-full sm:max-w-[540px] flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff1e42] flex-shrink-0"></span>
+          <span id="statusText" class="truncate">STANDBY &bull; PRESS START BOT FOR OMNI HIGH-WR v20.0</span>
+          <span id="latencyBadge" class="ml-auto text-[10px] text-zinc-500 flex-shrink-0">10ms</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-[1620px] mx-auto px-3 sm:px-6 pt-4 pb-24 md:pb-10">
+
+    <!-- ==================== TAB 1: TERMINAL ==================== -->
+    <section id="view-terminal" class="tab-view grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+      <!-- LEFT 8 COLS: CHART + ACTIVE BASKET + TICKETS -->
+      <div class="xl:col-span-8 space-y-4">
+
+        <!-- Live Execution Chart -->
+        <div class="glass rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 num text-[11px]">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex rounded-xl bg-obsidian p-1 border border-white/[0.07]">
+                <button type="button" data-asset="XAUUSD" class="asset-btn px-2.5 py-1 rounded-lg font-bold transition">XAUUSD</button>
+                <button type="button" data-asset="NAS100" class="asset-btn px-2.5 py-1 rounded-lg font-bold transition">NAS100</button>
+                <button type="button" data-asset="BTCUSD" class="asset-btn px-2.5 py-1 rounded-lg font-bold transition">BTCUSD</button>
+              </div>
+              <span class="text-zinc-500 hidden sm:inline">EMA 5/13 &bull; VWAP &bull; AVG ENTRY &bull; GREEN FLOOR</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="decisionBadge" class="px-2.5 py-1 rounded-lg bg-white/[0.06] text-zinc-200 font-bold">WAIT</span>
+              <span id="confBadge" class="px-2.5 py-1 rounded-lg bg-[#ff1e42]/15 text-[#ff4d6d] border border-[#ff1e42]/30 font-bold">0%</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[340px] sm:h-[420px] rounded-xl overflow-hidden bg-[#050508] border border-white/[0.06]">
+            <canvas id="mainChart" class="block w-full h-full"></canvas>
+            <div id="chartHud" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/80 border border-white/10 num text-[10px] text-zinc-300 pointer-events-none">
+              WAITING FOR FEED...
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Basket Telemetry & Progress -->
+        <div class="glass-crimson rounded-2xl p-4 space-y-3 num">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Active Omni Basket</div>
+              <div class="flex items-baseline gap-2.5 mt-0.5">
+                <span id="basketPnlTxt" class="text-2xl font-extrabold text-white">$0.00</span>
+                <span id="basketMetaTxt" class="text-xs text-zinc-400">0/14 tickets &bull; Layer 0</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span id="greenFloorPill" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-bold">GREEN FLOOR: STANDBY</span>
+              <span id="tpSlPill" class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 text-zinc-300 font-semibold">TP +$1.85 / FLIP -$1.90 / SL -$2.40</span>
+            </div>
+          </div>
+
+          <div class="h-2 rounded-full bg-black/70 overflow-hidden border border-white/[0.06]">
+            <div id="basketBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 50%;"></div>
+          </div>
+
+          <!-- Active Positions Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-[11px]">
+              <thead>
+                <tr class="text-zinc-500 border-b border-white/[0.06]">
+                  <th class="py-1.5 pr-2">TICKET</th>
+                  <th class="py-1.5 pr-2">SIDE</th>
+                  <th class="py-1.5 pr-2">LOTS</th>
+                  <th class="py-1.5 pr-2">ENTRY</th>
+                  <th class="py-1.5 pr-2">NOW</th>
+                  <th class="py-1.5 pr-2 text-right">PNL</th>
+                  <th class="py-1.5 text-right">ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="positionsBody" class="divide-y divide-white/[0.04]">
+                <tr><td colspan="7" class="py-5 text-center text-zinc-500">No open positions — waiting for 5/5 Omni-Regime confirmation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT 4 COLS: DIRECT OVERRIDE PAD + 6-GATE CLARITY MATRIX + LOGS -->
+      <div class="xl:col-span-4 space-y-4">
+
+        <!-- Direct Execution Override Pad -->
+        <div class="glass rounded-2xl p-4 space-y-3 num">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xs font-bold text-white uppercase tracking-wide">Direct Execution Pad</span>
+            <span id="overrideLotHint" class="text-[10.5px] text-zinc-400">2x 0.01L (1.00x)</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnManualBuy" type="button" class="btn-emerald py-2.5 rounded-xl text-xs font-extrabold">BUY BURST</button>
+            <button id="btnManualSell" type="button" class="btn-crimson py-2.5 rounded-xl text-xs font-extrabold">SELL BURST</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btnFlipNow" type="button" class="py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-[11px] font-extrabold transition">FLIP NOW</button>
+            <button id="btnHarvestGreen" type="button" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[11px] font-extrabold transition">SNATCH BLUE</button>
+            <button id="btnCloseAll" type="button" class="py-2 rounded-xl bg-white/[0.06] hover:bg-white/10 text-zinc-200 border border-white/10 text-[11px] font-extrabold transition">KILL ALL</button>
+          </div>
+        </div>
+
+        <!-- 6-Gate Omni-Regime Clarity Matrix -->
+        <div class="glass rounded-2xl p-4 space-y-2.5 num">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xs font-bold text-white uppercase tracking-wide">Omni-Regime 6-Gate Matrix</span>
+            <span id="gatesPill" class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 text-[10px] font-bold">0/5 GATES</span>
+          </div>
+          <div id="setupSubTxt" class="text-[11px] text-zinc-400 truncate">Scanning M15/M5/M1 + Kalman Velocity...</div>
+          <div id="factorsList" class="space-y-1.5 text-[11px]"></div>
+        </div>
+
+        <!-- Engine Telemetry Log -->
+        <div class="glass rounded-2xl p-4 space-y-2 num">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xs font-bold text-zinc-300 uppercase tracking-wide">Execution Telemetry</span>
+            <span id="tpsBadge" class="text-[10px] text-zinc-500">0.0 ticks/s</span>
+          </div>
+          <div id="logsList" class="space-y-1 max-h-[210px] overflow-y-auto text-[10.5px] pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FLIP STRATEGY ==================== -->
+    <section id="view-strategy" class="tab-view hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <button type="button" data-preset="OMNI_HIGH_WR_1K" class="preset-card text-left glass rounded-2xl p-4 space-y-1.5 hover:border-[#ff1e42]/60 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-white">OMNI HIGH-WR $100&rarr;$1K</span>
+            <span class="num text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#ff1e42]/20 text-[#ff4d6d]">RECOMMENDED</span>
+          </div>
+          <p class="text-xs text-zinc-400">Early Green-Lock (+$0.67 arms +$0.30 floor) + Fast +$1.85 TP + 90% Surge Trail + -$1.90 Atomic Flip &amp; 2-loss chop brake!</p>
+        </button>
+
+        <button type="button" data-preset="SMALL_20_SHIELD" class="preset-card text-left glass rounded-2xl p-4 space-y-1.5 hover:border-emerald-500/60 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-white">$20&ndash;$50 ULTRA-SHIELD</span>
+            <span class="num text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">ULTRA SAFE</span>
+          </div>
+          <p class="text-xs text-zinc-400">1x 0.01L sniper probe + Early Green-Lock + +2x green wave adds (up to 8 tks), tight -$1.35 cut vs +$1.40+ trail.</p>
+        </button>
+
+        <button type="button" data-preset="VIDEO_WAVE_TURBO" class="preset-card text-left glass rounded-2xl p-4 space-y-1.5 hover:border-sky-500/60 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-white">VIDEO WAVE TURBO</span>
+            <span class="num text-[10px] font-extrabold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">HIGH SPEED</span>
+          </div>
+          <p class="text-xs text-zinc-400">3x 0.01L burst + rapid +3x green wave pyramid (up to 16 tks), -$2.60 atomic flip vs +$2.90+ 90% runner trail!</p>
+        </button>
+      </div>
+
+      <div class="glass rounded-2xl p-5 space-y-4 num text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-sm font-bold text-white uppercase">Fine-Tune Engine Parameters</h2>
+          <button id="btnSyncConfig" type="button" class="btn-crimson px-4 py-2 rounded-xl text-xs font-extrabold">APPLY &amp; SYNC TO SERVER</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="text-zinc-400 block mb-1">Base Lot Size</label>
+            <input id="cfgLot" type="number" step="0.01" min="0.01" max="5" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Initial Burst (Tickets)</label>
+            <input id="cfgBurst" type="number" step="1" min="1" max="8" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Green Add-On Burst</label>
+            <input id="cfgAddon" type="number" step="1" min="1" max="6" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Max Wave Tickets</label>
+            <input id="cfgMaxTk" type="number" step="1" min="2" max="20" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+
+          <div>
+            <label class="text-zinc-400 block mb-1">Basket TP ($)</label>
+            <input id="cfgTp" type="number" step="0.1" min="0.5" max="100" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-emerald-300 outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Green-Lock Arm (%)</label>
+            <input id="cfgZeroRed" type="number" step="2" min="25" max="80" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-emerald-300 outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Flip Trigger Loss ($)</label>
+            <input id="cfgFlipLoss" type="number" step="0.1" min="1.0" max="50" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-amber-300 outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Hard Micro-SL ($)</label>
+            <input id="cfgHardSl" type="number" step="0.1" min="1.2" max="80" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-[#ff4d6d] outline-none focus:border-[#ff1e42]" />
+          </div>
+
+          <div>
+            <label class="text-zinc-400 block mb-1">Pyramid Step ($)</label>
+            <input id="cfgStepPx" type="number" step="0.02" min="0.12" max="2.0" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Daily Max Loss ($)</label>
+            <input id="cfgDailyLoss" type="number" step="1" min="5" max="500" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-[#ff4d6d] outline-none focus:border-[#ff1e42]" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Min Clarity (%)</label>
+            <input id="cfgMinConf" type="number" step="1" min="55" max="92" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Compound Base ($)</label>
+            <input id="cfgCompBase" type="number" step="10" min="25" max="1000" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-white outline-none focus:border-[#ff1e42]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-white/[0.06]">
+          <label class="flex items-center gap-2 cursor-pointer text-zinc-300"><input id="chkInstantFlip" type="checkbox" class="accent-[#ff1e42]" /> Atomic Instant Flip</label>
+          <label class="flex items-center gap-2 cursor-pointer text-zinc-300"><input id="chkContStack" type="checkbox" class="accent-[#ff1e42]" /> +3x Winner Pyramid</label>
+          <label class="flex items-center gap-2 cursor-pointer text-zinc-300"><input id="chkAutoComp" type="checkbox" class="accent-[#ff1e42]" /> Auto-Compound Lot</label>
+          <label class="flex items-center gap-2 cursor-pointer text-zinc-300"><input id="chkDailyLoss" type="checkbox" class="accent-[#ff1e42]" /> Daily Loss Shield</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ANALYTICS ==================== -->
+    <section id="view-analytics" class="tab-view hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 num">
+        <div class="glass rounded-2xl p-4"><div class="text-[10px] text-zinc-500">WIN RATE</div><div id="anWr" class="text-xl font-extrabold text-emerald-400 mt-1">0.0%</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[10px] text-zinc-500">REALIZED PNL</div><div id="anPnl" class="text-xl font-extrabold text-white mt-1">+$0.00</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[10px] text-zinc-500">BLUE SWEEPS</div><div id="anSweeps" class="text-xl font-extrabold text-emerald-400 mt-1">0</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[10px] text-zinc-500">ATOMIC FLIPS</div><div id="anFlips" class="text-xl font-extrabold text-amber-300 mt-1">0</div></div>
+        <div class="col-span-2 sm:col-span-1 glass rounded-2xl p-4"><div class="text-[10px] text-zinc-500">PROFIT FACTOR</div><div id="anPf" class="text-xl font-extrabold text-sky-300 mt-1">0.00</div></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-xs font-bold uppercase text-zinc-300">Live Equity Curve</span>
+          <button id="btnResetSim" type="button" class="num text-[11px] px-3 py-1 rounded-lg bg-[#ff1e42]/15 text-[#ff4d6d] border border-[#ff1e42]/30 font-bold">Reset SIM $100</button>
+        </div>
+        <div class="w-full h-[180px] rounded-xl overflow-hidden bg-[#050508] border border-white/[0.06]">
+          <canvas id="equityCanvas" class="block w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <h3 class="font-display text-xs font-bold uppercase text-zinc-300">Closed Trade Journal</h3>
+        <div id="journalList" class="space-y-1.5 num text-xs max-h-[340px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MT5 BRIDGE (APK READY) ==================== -->
+    <section id="view-bridge" class="tab-view hidden max-w-2xl mx-auto space-y-4">
+      <div class="glass-crimson rounded-2xl p-5 space-y-4 num">
+        <div>
+          <h2 class="font-display text-base font-bold text-white">Live Windows MT5 Server Bridge</h2>
+          <p class="text-xs text-zinc-400 mt-1">Saved permanently inside your Android APK &amp; browser. Point this to your Windows PC or 24/7 Windows VPS running <code class="text-zinc-200">skido_mt5_server_v10.py</code>.</p>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label class="text-zinc-400 block">MT5 Server URL (Port 8000)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="inpBridgeUrl" type="text" placeholder="http://192.168.1.10:8000" class="flex-1 px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white outline-none focus:border-[#ff1e42]" />
+            <button id="btnSaveBridge" type="button" class="btn-crimson px-5 py-2.5 rounded-xl font-extrabold">SAVE &amp; CONNECT</button>
+          </div>
+        </div>
+
+        <div id="bridgeInfoBox" class="rounded-xl bg-obsidian border border-white/[0.06] p-3.5 text-xs text-zinc-300 space-y-1">
+          <div>Status: <b id="brStatus" class="text-amber-300">SIMULATOR FALLBACK (MT5 OFFLINE)</b></div>
+          <div>Account: <b id="brAcc" class="text-white">SIM $100.00</b></div>
+        </div>
+
+        <div class="rounded-xl bg-obsidian border border-white/[0.06] p-3.5 text-[11px] text-zinc-400 space-y-1.5 leading-relaxed">
+          <div class="font-bold text-zinc-200">Quick Start on Windows PC / VPS:</div>
+          <div>1. Open MetaTrader 5 &amp; enable <b class="text-emerald-400">Algo Trading</b>.</div>
+          <div>2. Run: <code class="text-zinc-200">uvicorn skido_mt5_server_v10:app --host 0.0.0.0 --port 8000</code></div>
+          <div>3. Enter <code class="text-zinc-200">http://YOUR-PC-OR-VPS-IP:8000</code> above and tap <b class="text-white">SAVE &amp; CONNECT</b>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/[0.07] bg-[#050507]/95 backdrop-blur-xl safe-bottom">
+    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5 pb-1 text-[11px] font-bold">
+      <button type="button" data-tab="terminal" class="mob-btn py-2 rounded-xl transition">Terminal</button>
+      <button type="button" data-tab="strategy" class="mob-btn py-2 rounded-xl transition">Strategy</button>
+      <button type="button" data-tab="analytics" class="mob-btn py-2 rounded-xl transition">Stats</button>
+      <button type="button" data-tab="bridge" class="mob-btn py-2 rounded-xl transition">MT5</button>
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST STACK ==================== -->
+  <div id="toastStack" class="fixed top-16 right-4 z-50 flex flex-col gap-2 max-w-xs w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+      const BRIDGE_STORAGE_KEY = 'skido_phantom_v20_bridge_url';
+
+      const ASSETS = {
+        XAUUSD: { sym: 'XAUUSDm', base: 3680.0, spread: 0.10, pipVal: 100, vol: 0.45 },
+        NAS100: { sym: 'USTECm', base: 21450.0, spread: 1.20, pipVal: 10, vol: 3.20 },
+        BTCUSD: { sym: 'BTCUSDm', base: 96500.0, spread: 12.0, pipVal: 1, vol: 28.0 },
+      };
+
+      /* ==================== PRESETS & ASSET METADATA ==================== */
+      const PRESETS = {
+        OMNI_HIGH_WR_1K: {
+          preset: 'OMNI_HIGH_WR_1K', lot_size: 0.01, burst_size: 2, addon_burst_size: 3, recovery_burst_size: 1, max_tickets: 14,
+          cluster_step_price: 0.22, recovery_step_price: 0.85, max_recovery_layers: 0,
+          cluster_recovery_mode: false, continuous_wave_stack: true, winner_momentum_add: true,
+          harvest_green_tickets: true, ticket_harvest_usd: 0.90,
+          instant_flip_enabled: true, flip_loss_usd: 1.90, flip_min_adverse_px: 0.55,
+          flip_lot_boost: 1.00, max_consec_flips: 1, basket_tp_usd: 1.85, zero_red_arm_pct: 36, blue_snatch_pct: 58,
+          recovery_tp_pct: 85, auto_trail: true, trail_retain_pct: 90,
+          max_dd_pct: 12.0, max_basket_loss_usd: 2.40, anti_spike_guard: true,
+          auto_compound: true, compound_step_usd: 100.0, max_compound_mult: 25, min_confluence: 70,
+          confirm_sec: 0.12, reload_sec: 0.18, daily_target_usd: 500.0, pause_on_daily_target: false,
+          daily_max_loss_usd: 20.0, pause_on_daily_loss: true,
+        },
+        SMALL_20_SHIELD: {
+          preset: 'SMALL_20_SHIELD', lot_size: 0.01, burst_size: 1, addon_burst_size: 2, recovery_burst_size: 1, max_tickets: 8,
+          cluster_step_price: 0.24, recovery_step_price: 0.90, max_recovery_layers: 0,
+          cluster_recovery_mode: false, continuous_wave_stack: true, winner_momentum_add: true,
+          harvest_green_tickets: true, ticket_harvest_usd: 0.65,
+          instant_flip_enabled: true, flip_loss_usd: 1.35, flip_min_adverse_px: 0.60,
+          flip_lot_boost: 1.00, max_consec_flips: 1, basket_tp_usd: 1.40, zero_red_arm_pct: 38, blue_snatch_pct: 58,
+          recovery_tp_pct: 85, auto_trail: true, trail_retain_pct: 90,
+          max_dd_pct: 12.0, max_basket_loss_usd: 1.70, anti_spike_guard: true,
+          auto_compound: true, compound_step_usd: 50.0, max_compound_mult: 25, min_confluence: 72,
+          confirm_sec: 0.14, reload_sec: 0.22, daily_target_usd: 150.0, pause_on_daily_target: false,
+          daily_max_loss_usd: 8.0, pause_on_daily_loss: true,
+        },
+        VIDEO_WAVE_TURBO: {
+          preset: 'VIDEO_WAVE_TURBO', lot_size: 0.01, burst_size: 3, addon_burst_size: 3, recovery_burst_size: 1, max_tickets: 16,
+          cluster_step_price: 0.20, recovery_step_price: 0.85, max_recovery_layers: 0,
+          cluster_recovery_mode: false, continuous_wave_stack: true, winner_momentum_add: true,
+          harvest_green_tickets: true, ticket_harvest_usd: 1.10,
+          instant_flip_enabled: true, flip_loss_usd: 2.60, flip_min_adverse_px: 0.55,
+          flip_lot_boost: 1.00, max_consec_flips: 1, basket_tp_usd: 2.90, zero_red_arm_pct: 36, blue_snatch_pct: 58,
+          recovery_tp_pct: 85, auto_trail: true, trail_retain_pct: 90,
+          max_dd_pct: 15.0, max_basket_loss_usd: 3.20, anti_spike_guard: true,
+          auto_compound: true, compound_step_usd: 100.0, max_compound_mult: 25, min_confluence: 68,
+          confirm_sec: 0.10, reload_sec: 0.16, daily_target_usd: 1000.0, pause_on_daily_target: false,
+          daily_max_loss_usd: 25.0, pause_on_daily_loss: true,
+        },
+      };
+
+      let savedBridgeUrl = '';
+      try { savedBridgeUrl = localStorage.getItem(BRIDGE_STORAGE_KEY) || ''; } catch (_) {}
+
+      const appState = {
+        tab: 'terminal',
+        bridgeUrl: savedBridgeUrl || ((location.protocol.startsWith('http') && location.port === '8000') ? location.origin : 'http://127.0.0.1:8000'),
+        liveOnline: false,
+        mt5Connected: false,
+        running: false,
+        config: { asset: 'XAUUSD', timeframe: 'M1', ...PRESETS.OMNI_HIGH_WR_1K },
+        account: { login: 0, server: '', leverage: 2000, balance: 100.0, equity: 100.0, margin: 0, free_margin: 100.0, margin_level: 0 },
+        daily: { realized_pnl: 0, wins: 0, losses: 0, sweeps: 0, flips: 0, clusters_fired: 0, rolling_harvests: 0, best_sweep: 0, gross_win: 0, gross_loss: 0 },
+        tick: { bid: 3680.00, ask: 3680.10, spread: 0.10, symbol: 'XAUUSDm (SIM)' },
+        engine_status: 'STANDBY • PRESS START BOT FOR OMNI HIGH-WR v20.0',
+        loop_ms: 10.0,
+        basket_pnl: 0,
+        basket_peak_pnl: 0,
+        basket_trail_armed: false,
+        basket_trail_floor: 0,
+        cluster_layers: 0,
+        recovery_layers: 0,
+        flips_in_chain: 0,
+        flip_trigger_usd: 1.90,
+        avg_entry: 0,
+        active_tp: 1.85,
+        hard_sl: 2.40,
+        positions: [],
+        signal: {
+          ready: false, direction: 'WAIT', setup: 'SCANNING', regime: 'TREND | M5:FLAT',
+          confidence: 0, gates_passed: 0, tps: 0, comp_mult: 1.0, eff_lot: 0.01,
+          vwap: 3680.0, candles: [], ema5: [], ema13: [], factors: [],
+        },
+        equity_curve: [{ ts: 'START', eq: 100.0 }],
+        journal: [],
+        logs: [],
+      };
+
+      const sim = {
+        candles: [],
+        tape: [],
+        nextTicket: 200101,
+        trendDir: 1,
+        phaseTicks: 0,
+        barTicks: 0,
+        lastClusterPx: 0,
+        lastClusterTs: 0,
+        lastSweepTs: 0,
+        lastFlipTs: 0,
+        whipsawUntil: 0,
+        consecLosses: 0,
+        confirmDir: '',
+        confirmSince: 0,
+      };
+
+      function nowTimeStr() {
+        return new Date(Date.now() + 7 * 3600000).toISOString().slice(11, 19);
+      }
+
+      function toast(msg, kind = 'info') {
+        const cls = kind === 'ok'
+          ? 'border-emerald-500/40 bg-[#0b1812] text-emerald-200'
+          : kind === 'err'
+            ? 'border-[#ff1e42]/50 bg-[#1a0a0e] text-rose-200'
+            : 'border-white/15 bg-[#12121a] text-zinc-200';
+        const d = document.createElement('div');
+        d.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 num text-[11px] font-bold shadow-2xl ${cls}`;
+        d.textContent = msg;
+        $('toastStack').appendChild(d);
+        setTimeout(() => d.remove(), 3000);
+      }
+
+      function addLocalLog(msg, level = 'INFO') {
+        appState.logs.unshift({ ts: nowTimeStr(), level, msg });
+        if (appState.logs.length > 50) appState.logs.pop();
+      }
+
+      /* ==================== SIMULATOR ENGINE (v20.0 OMNI HIGH-WR) ==================== */
+      function calcEma(arr, p) {
+        if (!arr.length) return [];
+        const k = 2 / (p + 1);
+        const out = [arr[0]];
+        let e = arr[0];
+        for (let i = 1; i < arr.length; i++) { e = arr[i] * k + e * (1 - k); out.push(e); }
+        return out;
+      }
+
+      function initSimAsset(assetKey) {
+        const meta = ASSETS[assetKey] || ASSETS.XAUUSD;
+        let p = meta.base;
+        const bars = [];
+        const now = Math.floor(Date.now() / 1000);
+        for (let i = 65; i >= 0; i--) {
+          const o = r2(p);
+          const c = r2(o + Math.sin(i / 6) * meta.vol * 0.55 + (Math.random() - 0.48) * meta.vol);
+          const h = r2(Math.max(o, c) + Math.random() * meta.vol * 0.4);
+          const l = r2(Math.min(o, c) - Math.random() * meta.vol * 0.4);
+          bars.push({ t: now - i * 60, o, h, l, c, v: Math.floor(60 + Math.random() * 140) });
+          p = c;
+        }
+        sim.candles = bars;
+        sim.tape = [];
+        appState.tick = { bid: r2(p), ask: r2(p + meta.spread), spread: meta.spread, symbol: `${meta.sym} (SIM)` };
+      }
+
+      function simFireBurst(side, count, lot, tag) {
+        const meta = ASSETS[appState.config.asset] || ASSETS.XAUUSD;
+        const entry = side === 'BUY' ? appState.tick.ask : appState.tick.bid;
+        for (let i = 0; i < count; i++) {
+          appState.positions.push({
+            ticket: sim.nextTicket++,
+            symbol: meta.sym,
+            side,
+            lots: lot,
+            entry,
+            current: side === 'BUY' ? appState.tick.bid : appState.tick.ask,
+            pnl: r2(-meta.spread * meta.pipVal * lot),
+            comment: `SK20_${tag}_${i + 1}`,
+          });
+        }
+        appState.daily.clusters_fired++;
+        addLocalLog(`SIM ENTRY ${count}x ${side} ${lot.toFixed(2)}L [${tag}] @ ${entry.toFixed(2)}`, side);
+        return entry;
+      }
+
+      function simCloseBatch(greenOnly, reason) {
+        let closed = 0, tot = 0;
+        const keep = [];
+        for (const p of appState.positions) {
+          if (greenOnly && p.pnl <= 0.05) { keep.push(p); continue; }
+          closed++;
+          tot += p.pnl;
+          appState.account.balance = r2(appState.account.balance + p.pnl);
+          appState.daily.realized_pnl = r2(appState.daily.realized_pnl + p.pnl);
+          if (p.pnl >= 0) {
+            appState.daily.wins++;
+            appState.daily.gross_win = r2(appState.daily.gross_win + p.pnl);
+          } else {
+            appState.daily.losses++;
+            appState.daily.gross_loss = r2(appState.daily.gross_loss + Math.abs(p.pnl));
+          }
+          appState.journal.unshift({
+            ts: nowTimeStr(), asset: p.symbol, side: p.side, lots: p.lots,
+            entry: p.entry, exit: p.current, pnl: p.pnl, reason,
+          });
+          if (appState.journal.length > 60) appState.journal.pop();
+        }
+        appState.positions = keep;
+        tot = r2(tot);
+        if (closed > 0) {
+          appState.equity_curve.push({ ts: nowTimeStr(), eq: appState.account.balance });
+          if (appState.equity_curve.length > 140) appState.equity_curve.shift();
+          if (!greenOnly) {
+            appState.cluster_layers = 0;
+            appState.recovery_layers = 0;
+            appState.basket_peak_pnl = 0;
+            appState.basket_trail_armed = false;
+            appState.basket_trail_floor = 0;
+            sim.lastClusterPx = 0;
+            sim.lastSweepTs = Date.now() / 1000;
+            if (tot >= 0) {
+              appState.daily.sweeps++;
+              if (tot > appState.daily.best_sweep) appState.daily.best_sweep = tot;
+            }
+          }
+          addLocalLog(`${reason}: Closed ${closed} tks (${tot >= 0 ? '+' : ''}$${tot.toFixed(2)})`, tot >= 0 ? 'OK' : 'ERR');
+        }
+        return { closed, pnl: tot };
+      }
+
+      function stepSimulator() {
+        if (appState.liveOnline) return;
+        const cfg = appState.config;
+        const meta = ASSETS[cfg.asset] || ASSETS.XAUUSD;
+        const now = Date.now() / 1000;
+
+        sim.phaseTicks++;
+        if (sim.phaseTicks > 90) { sim.phaseTicks = 0; sim.trendDir = Math.random() < 0.5 ? 1 : -1; }
+        const drift = sim.trendDir * meta.vol * 0.24 + Math.sin(sim.phaseTicks / 10) * meta.vol * 0.16;
+        const prevBid = appState.tick.bid;
+        const nextBid = r2(prevBid + drift + (Math.random() - 0.5) * meta.vol * 0.65);
+        const nextAsk = r2(nextBid + meta.spread);
+        appState.tick = { bid: nextBid, ask: nextAsk, spread: meta.spread, symbol: `${meta.sym} (SIM)` };
+
+        const dTick = nextBid > prevBid ? 1 : (nextBid < prevBid ? -1 : 0);
+        if (dTick !== 0) {
+          sim.tape.push(dTick);
+          if (sim.tape.length > 40) sim.tape.shift();
+        }
+
+        sim.barTicks++;
+        if (sim.barTicks >= 12) {
+          sim.barTicks = 0;
+          const prevC = sim.candles[sim.candles.length - 1].c;
+          sim.candles.push({ t: Math.floor(now), o: prevC, h: Math.max(prevC, nextBid), l: Math.min(prevC, nextBid), c: nextBid, v: 40 });
+          if (sim.candles.length > 75) sim.candles.shift();
+        } else {
+          const lb = sim.candles[sim.candles.length - 1];
+          lb.c = nextBid; lb.h = Math.max(lb.h, nextBid); lb.l = Math.min(lb.l, nextBid); lb.v += 6;
+        }
+
+        const closes = sim.candles.map((b) => b.c);
+        const e5Arr = calcEma(closes, 5), e13Arr = calcEma(closes, 13);
+        const e5 = e5Arr[e5Arr.length - 1], e13 = e13Arr[e13Arr.length - 1];
+        const vwap = r2(closes.slice(-30).reduce((a, b) => a + b, 0) / Math.max(1, closes.slice(-30).length));
+        const fast5 = sim.tape.slice(-5);
+        const fastRatio = fast5.length ? Math.round((fast5.filter((x) => x > 0).length / fast5.length) * 100) : 50;
+        let streak = 0;
+        for (let i = sim.tape.length - 1; i >= 0; i--) {
+          if (streak === 0) streak = sim.tape[i];
+          else if ((streak > 0 && sim.tape[i] > 0) || (streak < 0 && sim.tape[i] < 0)) streak += sim.tape[i];
+          else break;
+        }
+
+        const cNow = sim.candles[sim.candles.length - 1];
+        const move = nextBid - cNow.o;
+        const m5Bias = e5 > e13 + meta.vol * 0.15 ? 'BUY' : (e5 < e13 - meta.vol * 0.15 ? 'SELL' : 'FLAT');
+        const g1 = Math.abs(move) >= meta.vol * 0.20;
+        const candDir = g1 ? (move > 0 ? 'BUY' : 'SELL') : 'WAIT';
+        const g2 = candDir !== 'WAIT' && (m5Bias === candDir || m5Bias === 'FLAT');
+        const g3 = (candDir === 'BUY' && (fastRatio >= 60 || streak >= 2)) || (candDir === 'SELL' && (fastRatio <= 40 || streak <= -2));
+        const g4 = true;
+        const g5 = now >= sim.whipsawUntil;
+        const gates = [g1, g2, g3, g4, g5].filter(Boolean).length;
+        const conf = Math.min(98, 16 + gates * 16 + (m5Bias === candDir ? 6 : 0));
+        const allClear = candDir !== 'WAIT' && gates === 5 && conf >= (cfg.min_confluence || 70);
+
+        const bal = Math.max(10, Number(appState.account.balance || 100));
+        const compBase = Math.max(25, Number(cfg.compound_step_usd || 100));
+        const maxMult = Math.max(1, Number(cfg.max_compound_mult || 25));
+        const compMult = cfg.auto_compound ? r2(Math.max(0.5, Math.min(maxMult, bal / compBase))) : 1.0;
+        const effLot = r2(Math.max(0.01, Number(cfg.lot_size || 0.01) * Math.max(1.0, compMult)));
+        const baseTp = r2(Number(cfg.basket_tp_usd || 1.85) * compMult);
+        const activeTp = baseTp;
+        const zeroRedArm = r2(Math.max(0.55, activeTp * (Math.max(25, Math.min(80, Number(cfg.zero_red_arm_pct || 36))) / 100)));
+        const snatchUsd = r2(Math.max(0.85, activeTp * (Math.max(45, Math.min(95, Number(cfg.blue_snatch_pct || 58))) / 100)));
+        const flipTrig = r2(Math.max(1.20, Number(cfg.flip_loss_usd || 1.90) * compMult));
+        const maxDdUsd = r2(bal * (Math.max(5, Math.min(30, Number(cfg.max_dd_pct || 12))) / 100));
+        const hardSl = r2(Math.min(maxDdUsd, Number(cfg.max_basket_loss_usd || 2.40) * compMult));
+        appState.active_tp = activeTp;
+        appState.hard_sl = hardSl;
+        appState.flip_trigger_usd = flipTrig;
+
+        let bPnl = 0, wPx = 0, totL = 0, bLots = 0, sLots = 0;
+        for (const p of appState.positions) {
+          p.current = p.side === 'BUY' ? nextBid : nextAsk;
+          const diff = p.side === 'BUY' ? (p.current - p.entry) : (p.entry - p.current);
+          p.pnl = r2(diff * meta.pipVal * p.lots);
+          bPnl += p.pnl;
+          wPx += p.entry * p.lots;
+          totL += p.lots;
+          if (p.side === 'BUY') bLots += p.lots; else sLots += p.lots;
+        }
+        bPnl = r2(bPnl);
+        appState.basket_pnl = bPnl;
+        appState.avg_entry = totL > 0 ? r2(wPx / totL) : 0;
+        appState.account.equity = r2(appState.account.balance + bPnl);
+
+        appState.signal = {
+          ready: true,
+          direction: allClear ? candDir : 'WAIT',
+          setup: allClear ? `OMNI ${candDir} WAVE` : 'SCANNING CLEAN SETUP',
+          regime: `SIM | M5:${m5Bias}`,
+          confidence: conf,
+          gates_passed: gates,
+          tps: r2(3.5 + Math.random() * 2.5),
+          comp_mult: compMult,
+          eff_lot: effLot,
+          vwap,
+          candles: sim.candles,
+          ema5: e5Arr,
+          ema13: e13Arr,
+          factors: [
+            { name: '1. OMNI SETUP', status: g1 ? candDir : 'WAIT', ok: g1, detail: `Candle ${move >= 0 ? '+' : ''}${move.toFixed(2)}` },
+            { name: '2. M5/M15 FLOW', status: m5Bias, ok: g2, detail: `EMA5 ${e5.toFixed(1)} vs EMA13 ${e13.toFixed(1)}` },
+            { name: '3. TICK & KALMAN', status: `${fastRatio}%`, ok: g3, detail: `Fast5 ${fastRatio}% | Streak ${streak >= 0 ? '+' : ''}${streak}` },
+            { name: '4. CHOP SHIELD', status: 'CLEAN', ok: g4, detail: `Spread ${meta.spread.toFixed(2)}` },
+            { name: '5. GREEN LOCK', status: g5 ? 'OPEN' : 'BRAKE', ok: g5, detail: `TP +$${activeTp.toFixed(2)} | FLIP -$${flipTrig.toFixed(2)}` },
+            { name: '6. PYRAMID TIER', status: `${compMult.toFixed(2)}x`, ok: true, detail: `${effLot.toFixed(2)}L/tk | LossStrk ${sim.consecLosses}/2` },
+          ],
+        };
+
+        if (appState.running) {
+          if (appState.positions.length > 0) {
+            const domSide = bLots >= sLots ? 'BUY' : 'SELL';
+            const oppSide = domSide === 'BUY' ? 'SELL' : 'BUY';
+            if (bPnl > appState.basket_peak_pnl) appState.basket_peak_pnl = bPnl;
+            const curExit = domSide === 'BUY' ? nextBid : nextAsk;
+            const moveFromLast = domSide === 'BUY' ? (curExit - (sim.lastClusterPx || appState.avg_entry)) : ((sim.lastClusterPx || appState.avg_entry) - curExit);
+            const advFromAvg = domSide === 'BUY' ? (appState.avg_entry - curExit) : (curExit - appState.avg_entry);
+            const slotsLeft = Math.max(0, (cfg.max_tickets || 14) - appState.positions.length);
+            const surging = (domSide === 'BUY' && fastRatio >= 60) || (domSide === 'SELL' && fastRatio <= 40);
+            const oppBurst = (domSide === 'BUY' && fastRatio <= 32 && streak <= -2) || (domSide === 'SELL' && fastRatio >= 68 && streak >= 2);
+
+            if (bPnl >= zeroRedArm) {
+              appState.basket_trail_armed = true;
+              appState.basket_trail_floor = Math.max(appState.basket_trail_floor, r2(Math.max(0.30 * compMult, bPnl * 0.52)));
+            }
+
+            if (cfg.continuous_wave_stack && slotsLeft >= 1 && (now - sim.lastClusterTs) >= 0.40 && bPnl >= r2(0.30 * compMult) && surging && !oppBurst && moveFromLast >= cfg.cluster_step_price) {
+              const cnt = Math.min(cfg.addon_burst_size || 3, slotsLeft);
+              appState.cluster_layers++;
+              sim.lastClusterPx = simFireBurst(domSide, cnt, effLot, `W${appState.cluster_layers}`);
+              sim.lastClusterTs = now;
+              appState.basket_trail_armed = true;
+              appState.basket_trail_floor = Math.max(appState.basket_trail_floor, r2(Math.max(0.45 * compMult, bPnl * 0.65)));
+              appState.engine_status = `PYRAMID L${appState.cluster_layers} (+${cnt}x ${domSide}) • FLOOR +$${appState.basket_trail_floor.toFixed(2)}`;
+            } else if (bPnl >= activeTp) {
+              if (!cfg.auto_trail || !surging || oppBurst) {
+                simCloseBatch(false, `OMNI BLUE TP (+$${bPnl.toFixed(2)})`);
+                appState.flips_in_chain = 0; sim.consecLosses = 0;
+                appState.engine_status = `BANKED +$${bPnl.toFixed(2)} • FAST RELOAD`;
+              } else {
+                appState.basket_trail_armed = true;
+                appState.basket_trail_floor = r2(Math.max(appState.basket_trail_floor, activeTp * 0.86, appState.basket_peak_pnl * 0.90));
+                appState.engine_status = `RUNNER TRAIL 90% • FLOOR +$${appState.basket_trail_floor.toFixed(2)}`;
+              }
+            } else if (appState.basket_trail_armed && bPnl <= appState.basket_trail_floor) {
+              simCloseBatch(false, `GREEN FLOOR LOCK (+$${bPnl.toFixed(2)})`);
+              appState.flips_in_chain = 0;
+              if (bPnl >= 0) sim.consecLosses = 0;
+              appState.engine_status = `LOCKED GREEN +$${bPnl.toFixed(2)} • RELOAD`;
+            } else if (bPnl >= snatchUsd && oppBurst) {
+              simCloseBatch(false, `EARLY BLUE SNATCH (+$${bPnl.toFixed(2)})`);
+              appState.flips_in_chain = 0; sim.consecLosses = 0;
+              appState.engine_status = `SNATCHED BLUE +$${bPnl.toFixed(2)}`;
+            } else if (cfg.instant_flip_enabled && (now - sim.lastFlipTs) >= 3.0 && bPnl <= -flipTrig && advFromAvg >= cfg.flip_min_adverse_px && oppBurst) {
+              sim.consecLosses++;
+              if (appState.flips_in_chain < (cfg.max_consec_flips || 1) && sim.consecLosses < 2) {
+                simCloseBatch(false, `OMNI FLIP->${oppSide}`);
+                sim.lastClusterPx = simFireBurst(oppSide, cfg.burst_size || 2, effLot, 'FLIP');
+                sim.lastClusterTs = now; sim.lastFlipTs = now;
+                appState.cluster_layers = 1; appState.flips_in_chain++; appState.daily.flips++;
+                appState.engine_status = `ATOMIC FLIP ${domSide}->${oppSide}`;
+              } else {
+                simCloseBatch(false, `MICRO-SHIELD CUT (-$${Math.abs(bPnl).toFixed(2)})`);
+                appState.flips_in_chain = 0; sim.consecLosses = 0; sim.whipsawUntil = now + 8.0;
+                appState.engine_status = 'CHOP AUTO-BRAKE 8s • CAPITAL PROTECTED';
+              }
+            } else if (bPnl <= -hardSl) {
+              simCloseBatch(false, `MICRO-SHIELD SL (-$${Math.abs(bPnl).toFixed(2)})`);
+              appState.flips_in_chain = 0; sim.consecLosses++;
+              sim.whipsawUntil = now + (sim.consecLosses >= 2 ? 15.0 : 6.0);
+              if (sim.consecLosses >= 2) sim.consecLosses = 0;
+              appState.engine_status = `MICRO-SHIELD CUT (-$${hardSl.toFixed(2)})`;
+            } else {
+              appState.engine_status = `OMNI L${Math.max(1, appState.cluster_layers)} • ${appState.positions.length}/${cfg.max_tickets} ${domSide} (${bPnl >= 0 ? '+' : ''}$${bPnl.toFixed(2)})`;
+            }
+          } else {
+            if (now < sim.whipsawUntil) {
+              appState.engine_status = `CHOP AUTO-BRAKE ${(sim.whipsawUntil - now).toFixed(1)}s`;
+            } else if (allClear && (now - sim.lastSweepTs) >= (cfg.reload_sec || 0.18)) {
+              if (sim.confirmDir !== candDir) { sim.confirmDir = candDir; sim.confirmSince = now; }
+              else if ((now - sim.confirmSince) >= (cfg.confirm_sec || 0.12)) {
+                sim.confirmDir = '';
+                appState.cluster_layers = 1;
+                sim.lastClusterPx = simFireBurst(candDir, cfg.burst_size || 2, effLot, 'E1');
+                sim.lastClusterTs = now;
+                appState.engine_status = `OMNI ${candDir} (${conf}%) FIRED!`;
+              }
+            } else {
+              appState.engine_status = `SCANNING (${gates}/5 GATES • ${conf}%)`;
+            }
+          }
+        }
+        renderAll();
+      }
+
+      /* ==================== LIVE MT5 SERVER BRIDGE POLLING ==================== */
+      async function apiPost(path, body = null) {
+        const base = appState.bridgeUrl.replace(/\/+$/, '');
+        const res = await fetch(`${base}${path}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        return res.json();
+      }
+
+      async function pollBridgeState() {
+        const base = appState.bridgeUrl.replace(/\/+$/, '');
+        try {
+          const res = await fetch(`${base}/api/state`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('offline');
+          const d = await res.json();
+          if (d && d.version) {
+            appState.liveOnline = true;
+            appState.mt5Connected = Boolean(d.mt5_connected);
+            appState.running = Boolean(d.running);
+            if (d.account) appState.account = d.account;
+            if (d.daily) appState.daily = d.daily;
+            if (d.tick) appState.tick = d.tick;
+            if (d.config) appState.config = { ...appState.config, ...d.config };
+            if (d.signal) appState.signal = d.signal;
+            appState.positions = Array.isArray(d.positions) ? d.positions : [];
+            appState.engine_status = d.engine_status || appState.engine_status;
+            appState.loop_ms = Number(d.loop_ms || 10.0);
+            appState.basket_pnl = Number(d.basket_pnl || 0);
+            appState.basket_peak_pnl = Number(d.basket_peak_pnl || 0);
+            appState.basket_trail_armed = Boolean(d.basket_trail_armed);
+            appState.basket_trail_floor = Number(d.basket_trail_floor || 0);
+            appState.cluster_layers = Number(d.cluster_layers || 0);
+            appState.flips_in_chain = Number(d.flips_in_chain || 0);
+            appState.flip_trigger_usd = Number(d.flip_trigger_usd || 1.90);
+            appState.avg_entry = Number(d.avg_entry || 0);
+            appState.active_tp = Number(d.active_tp || 1.85);
+            appState.hard_sl = Number(d.hard_sl || 2.40);
+            if (Array.isArray(d.equity_curve) && d.equity_curve.length) appState.equity_curve = d.equity_curve;
+            if (Array.isArray(d.journal)) appState.journal = d.journal;
+            if (Array.isArray(d.logs)) appState.logs = d.logs;
+            renderAll();
+            return;
+          }
+        } catch (_) {
+          appState.liveOnline = false;
+          appState.mt5Connected = false;
+        }
+      }
+
+      /* ==================== CHART & EQUITY RENDERERS ==================== */
+      function prepCanvas(el) {
+        if (!el || !el.parentElement) return null;
+        const rect = el.parentElement.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(rect.width * dpr), h = Math.floor(rect.height * dpr);
+        if (el.width !== w || el.height !== h) { el.width = w; el.height = h; }
+        const ctx = el.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w: rect.width, h: rect.height };
+      }
+
+      function drawMainChart() {
+        if (appState.tab !== 'terminal') return;
+        const p = prepCanvas($('mainChart'));
+        if (!p) return;
+        const { ctx, w, h } = p;
+        ctx.fillStyle = '#050508';
+        ctx.fillRect(0, 0, w, h);
+
+        const bars = (appState.signal.candles || []).slice(-65);
+        if (!bars.length) return;
+
+        const padL = 10, padR = 66, padT = 24, padB = 18;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        let lo = Math.min(...bars.map((b) => b.l)), hi = Math.max(...bars.map((b) => b.h));
+        if (appState.avg_entry > 0) { lo = Math.min(lo, appState.avg_entry); hi = Math.max(hi, appState.avg_entry); }
+        const span = Math.max(0.5, hi - lo);
+        lo -= span * 0.10; hi += span * 0.10;
+        const yOf = (v) => padT + ((hi - v) / (hi - lo)) * plotH;
+        const stepX = plotW / (bars.length + 2);
+
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (i / 4) * plotH;
+          const pv = hi - (i / 4) * (hi - lo);
+          ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillStyle = '#52525b';
+          ctx.fillText(pv.toFixed(2), w - padR + 5, y + 3);
+        }
+
+        // VWAP line
+        if (appState.signal.vwap >= lo && appState.signal.vwap <= hi) {
+          const yv = yOf(appState.signal.vwap);
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+          ctx.beginPath(); ctx.moveTo(padL, yv); ctx.lineTo(w - padR, yv); ctx.stroke();
+          ctx.restore();
+        }
+
+        // EMA 5 & EMA 13
+        const drawLine = (arr, col, lw) => {
+          if (!arr || !arr.length) return;
+          const sub = arr.slice(-bars.length);
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+          sub.forEach((v, i) => {
+            const x = padL + i * stepX + stepX * 0.5;
+            if (i === 0) ctx.moveTo(x, yOf(v)); else ctx.lineTo(x, yOf(v));
+          });
+          ctx.stroke();
+        };
+        drawLine(appState.signal.ema13, 'rgba(56, 189, 248, 0.55)', 1.2);
+        drawLine(appState.signal.ema5, 'rgba(255, 30, 66, 0.85)', 1.4);
+
+        // Candlesticks
+        const bw = Math.max(2.5, Math.min(7, stepX * 0.62));
+        bars.forEach((b, i) => {
+          const x = padL + i * stepX + stepX * 0.5;
+          const bull = b.c >= b.o;
+          ctx.strokeStyle = bull ? '#10b981' : '#ff1e42'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, yOf(b.h)); ctx.lineTo(x, yOf(b.l)); ctx.stroke();
+          ctx.fillStyle = bull ? '#10b981' : '#ff1e42';
+          ctx.fillRect(x - bw / 2, Math.min(yOf(b.o), yOf(b.c)), bw, Math.max(1.5, Math.abs(yOf(b.c) - yOf(b.o))));
+        });
+
+        // Avg Entry Line
+        if (appState.avg_entry > 0 && appState.avg_entry >= lo && appState.avg_entry <= hi) {
+          const ye = yOf(appState.avg_entry);
+          ctx.save(); ctx.setLineDash([5, 3]); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(padL, ye); ctx.lineTo(w - padR, ye); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.fillText(`AVG ${appState.avg_entry.toFixed(2)}`, padL + 6, ye - 4);
+          ctx.restore();
+        }
+
+        // Live Price Tag
+        const yp = yOf(appState.tick.bid);
+        ctx.fillStyle = '#ff1e42';
+        ctx.fillRect(w - padR + 2, yp - 9, padR - 4, 18);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText(appState.tick.bid.toFixed(2), w - padR + 5, yp + 3);
+
+        const lb = bars[bars.length - 1];
+        $('chartHud').textContent = `O ${lb.o.toFixed(2)}  H ${lb.h.toFixed(2)}  L ${lb.l.toFixed(2)}  C ${lb.c.toFixed(2)}  |  VWAP ${Number(appState.signal.vwap || 0).toFixed(2)}`;
+      }
+
+      function drawEquityCurve() {
+        if (appState.tab !== 'analytics') return;
+        const p = prepCanvas($('equityCanvas'));
+        if (!p) return;
+        const { ctx, w, h } = p;
+        ctx.fillStyle = '#050508'; ctx.fillRect(0, 0, w, h);
+        const pts = appState.equity_curve.map((x) => Number(x.eq || 100));
+        if (pts.length < 2) pts.push(pts[0] || 100);
+        const lo = Math.min(...pts) - 2, hi = Math.max(...pts) + 2;
+        const sp = Math.max(4, hi - lo);
+        ctx.beginPath();
+        pts.forEach((v, i) => {
+          const x = 12 + (i / (pts.length - 1)) * (w - 24);
+          const y = 12 + ((hi - v) / sp) * (h - 24);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; ctx.stroke();
+      }
+
+      /* ==================== UI RENDERING ==================== */
+      function renderAll() {
+        const acc = appState.account, d = appState.daily, sig = appState.signal;
+        const connPill = $('connPill'), connDot = $('connDot'), connTxt = $('connTxt');
+        if (appState.liveOnline && appState.mt5Connected) {
+          connPill.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] num font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+          connDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+          connTxt.textContent = 'LIVE MT5';
+          $('brStatus').textContent = 'CONNECTED TO LIVE WINDOWS MT5';
+          $('brStatus').className = 'text-emerald-400';
+          $('brAcc').textContent = `#${acc.login} (${acc.server}) • $${Number(acc.balance).toFixed(2)}`;
+        } else {
+          connPill.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35';
+          connDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+          connTxt.textContent = 'SIM TURBO';
+          $('brStatus').textContent = 'SIMULATOR FALLBACK (MT5 SERVER OFFLINE)';
+          $('brStatus').className = 'text-amber-300';
+          $('brAcc').textContent = `SIM $${Number(acc.balance).toFixed(2)}`;
+        }
+
+        $('hdrBalance').textContent = `$${Number(acc.balance || 0).toFixed(2)}`;
+        $('hdrEquity').textContent = `$${Number(acc.equity || 0).toFixed(2)}`;
+        $('hdrDailyPnl').textContent = `${d.realized_pnl >= 0 ? '+' : ''}$${Number(d.realized_pnl || 0).toFixed(2)}`;
+        $('hdrDailyPnl').className = `text-xs font-bold mt-0.5 ${d.realized_pnl >= 0 ? 'text-emerald-400' : 'text-[#ff4d6d]'}`;
+
+        const btnBot = $('btnToggleBot');
+        btnBot.textContent = appState.running ? 'STOP BOT' : 'START BOT';
+        btnBot.className = appState.running
+          ? 'btn-crimson px-3.5 py-2 rounded-xl num text-xs font-extrabold tracking-wide'
+          : 'btn-emerald px-3.5 py-2 rounded-xl num text-xs font-extrabold tracking-wide';
+
+        $('assetBadge').textContent = appState.tick.symbol || appState.config.asset;
+        $('liveBidAsk').textContent = `${Number(appState.tick.bid || 0).toFixed(2)} / ${Number(appState.tick.ask || 0).toFixed(2)}`;
+        $('liveSpread').textContent = `SP ${Number(appState.tick.spread || 0).toFixed(2)}`;
+        $('regimeBadge').textContent = sig.regime || 'SCANNING';
+        $('statusText').textContent = appState.engine_status;
+        $('latencyBadge').textContent = `${Number(appState.loop_ms || 10).toFixed(1)}ms`;
+
+        const dir = sig.direction || 'WAIT';
+        $('decisionBadge').textContent = dir === 'WAIT' ? 'WAIT (UNCLEAR)' : `CONFIRMED ${dir}`;
+        $('decisionBadge').className = dir === 'BUY'
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-black font-extrabold'
+          : dir === 'SELL'
+            ? 'px-2.5 py-1 rounded-lg bg-[#ff1e42] text-white font-extrabold'
+            : 'px-2.5 py-1 rounded-lg bg-white/[0.06] text-zinc-300 font-bold';
+        $('confBadge').textContent = `${sig.confidence || 0}%`;
+
+        $('basketPnlTxt').textContent = `${appState.basket_pnl >= 0 ? '+' : ''}$${Number(appState.basket_pnl || 0).toFixed(2)}`;
+        $('basketPnlTxt').className = `text-2xl font-extrabold ${appState.basket_pnl >= 0 ? 'text-emerald-400' : 'text-[#ff4d6d]'}`;
+        $('basketMetaTxt').textContent = `${appState.positions.length}/${appState.config.max_tickets} tickets • Layer ${appState.cluster_layers}`;
+        $('greenFloorPill').textContent = appState.basket_trail_armed
+          ? `GREEN FLOOR LOCKED: +$${Number(appState.basket_trail_floor || 0).toFixed(2)}`
+          : 'GREEN FLOOR: STANDBY';
+        $('tpSlPill').textContent = `TP +$${Number(appState.active_tp).toFixed(2)} / FLIP -$${Number(appState.flip_trigger_usd).toFixed(2)} / SL -$${Number(appState.hard_sl).toFixed(2)}`;
+
+        const barPct = Math.max(0, Math.min(100, ((appState.basket_pnl + appState.hard_sl) / Math.max(0.5, appState.active_tp + appState.hard_sl)) * 100));
+        $('basketBar').style.width = `${barPct}%`;
+        $('basketBar').className = `h-full transition-all duration-150 ${appState.basket_pnl >= 0 ? 'bg-emerald-400' : 'bg-[#ff1e42]'}`;
+
+        $('overrideLotHint').textContent = `${appState.config.burst_size}x ${Number(sig.eff_lot || appState.config.lot_size).toFixed(2)}L (${Number(sig.comp_mult || 1).toFixed(2)}x)`;
+        $('gatesPill').textContent = `${sig.gates_passed || 0}/5 GATES`;
+        $('setupSubTxt').textContent = sig.setup || 'SCANNING';
+        $('tpsBadge').textContent = `${Number(sig.tps || 0).toFixed(1)} ticks/s`;
+
+        $('factorsList').innerHTML = (sig.factors || []).map((f) => `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-obsidian border border-white/[0.05]">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold text-zinc-400">${f.name}</div>
+              <div class="text-[10.5px] text-zinc-200 truncate">${f.detail}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold flex-shrink-0 ${f.ok ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/[0.06] text-zinc-500'}">${f.status}</span>
+          </div>`).join('');
+
+        $('positionsBody').innerHTML = appState.positions.length
+          ? appState.positions.map((p) => `
+              <tr>
+                <td class="py-1.5 pr-2 text-zinc-400">#${p.ticket}</td>
+                <td class="py-1.5 pr-2 font-bold ${p.side === 'BUY' ? 'text-emerald-400' : 'text-[#ff4d6d]'}">${p.side}</td>
+                <td class="py-1.5 pr-2 text-zinc-200">${Number(p.lots).toFixed(2)}</td>
+                <td class="py-1.5 pr-2 text-zinc-300">${Number(p.entry).toFixed(2)}</td>
+                <td class="py-1.5 pr-2 text-zinc-300">${Number(p.current).toFixed(2)}</td>
+                <td class="py-1.5 pr-2 text-right font-bold ${p.pnl >= 0 ? 'text-emerald-400' : 'text-[#ff4d6d]'}">${p.pnl >= 0 ? '+' : ''}$${Number(p.pnl).toFixed(2)}</td>
+                <td class="py-1.5 text-right"><button type="button" data-close-tk="${p.ticket}" class="px-2 py-0.5 rounded bg-white/[0.07] hover:bg-[#ff1e42] text-zinc-200 text-[10px] font-bold">X</button></td>
+              </tr>`).join('')
+          : '<tr><td colspan="7" class="py-5 text-center text-zinc-500">No open positions — waiting for 5/5 Omni-Regime confirmation.</td></tr>';
+
+        $('logsList').innerHTML = appState.logs.slice(0, 25).map((l) => `
+          <div class="flex items-start gap-2 px-2 py-1 rounded bg-obsidian border border-white/[0.04]">
+            <span class="text-zinc-500 flex-shrink-0">${l.ts}</span>
+            <span class="${l.level === 'OK' || l.level === 'BUY' ? 'text-emerald-300' : (l.level === 'ERR' || l.level === 'SELL' ? 'text-[#ff4d6d]' : 'text-zinc-300')} break-words">${l.msg}</span>
+          </div>`).join('');
+
+        // Analytics
+        const tot = (d.wins || 0) + (d.losses || 0);
+        const wr = tot > 0 ? ((d.wins / tot) * 100) : 0;
+        const pf = d.gross_loss > 0 ? (d.gross_win / d.gross_loss).toFixed(2) : (d.gross_win > 0 ? '9.99' : '0.00');
+        $('anWr').textContent = `${wr.toFixed(1)}%`;
+        $('anPnl').textContent = `${d.realized_pnl >= 0 ? '+' : ''}$${Number(d.realized_pnl || 0).toFixed(2)}`;
+        $('anPnl').className = `text-xl font-extrabold mt-1 ${d.realized_pnl >= 0 ? 'text-emerald-400' : 'text-[#ff4d6d]'}`;
+        $('anSweeps').textContent = String(d.sweeps || 0);
+        $('anFlips').textContent = String(d.flips || 0);
+        $('anPf').textContent = pf;
+
+        $('journalList').innerHTML = appState.journal.length
+          ? appState.journal.slice(0, 40).map((j) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-obsidian border border-white/[0.05]">
+                <span><span class="text-zinc-500 mr-2">${j.ts}</span><b class="${j.side === 'BUY' ? 'text-emerald-400' : 'text-[#ff4d6d]'}">${j.side}</b> ${Number(j.lots).toFixed(2)}L &middot; ${Number(j.entry).toFixed(2)} &rarr; ${Number(j.exit).toFixed(2)} <span class="text-zinc-500">(${j.reason})</span></span>
+                <span class="font-bold ${j.pnl >= 0 ? 'text-emerald-400' : 'text-[#ff4d6d]'}">${j.pnl >= 0 ? '+' : ''}$${Number(j.pnl).toFixed(2)}</span>
+              </div>`).join('')
+          : '<div class="text-center text-zinc-500 py-5">No closed trades yet.</div>';
+
+        document.querySelectorAll('.asset-btn').forEach((b) => {
+          const act = b.dataset.asset === appState.config.asset;
+          b.className = act ? 'asset-btn px-2.5 py-1 rounded-lg font-bold bg-[#ff1e42] text-white transition' : 'asset-btn px-2.5 py-1 rounded-lg font-bold text-zinc-400 hover:text-white transition';
+        });
+
+        drawMainChart();
+        drawEquityCurve();
+      }
+
+      function syncConfigToInputs() {
+        const c = appState.config;
+        $('cfgLot').value = c.lot_size;
+        $('cfgBurst').value = c.burst_size;
+        $('cfgAddon').value = c.addon_burst_size;
+        $('cfgMaxTk').value = c.max_tickets;
+        $('cfgTp').value = c.basket_tp_usd;
+        $('cfgZeroRed').value = c.zero_red_arm_pct;
+        $('cfgFlipLoss').value = c.flip_loss_usd;
+        $('cfgHardSl').value = c.max_basket_loss_usd;
+        $('cfgStepPx').value = c.cluster_step_price;
+        $('cfgDailyLoss').value = c.daily_max_loss_usd;
+        $('cfgMinConf').value = c.min_confluence;
+        $('cfgCompBase').value = c.compound_step_usd;
+        $('chkInstantFlip').checked = Boolean(c.instant_flip_enabled);
+        $('chkContStack').checked = Boolean(c.continuous_wave_stack);
+        $('chkAutoComp').checked = Boolean(c.auto_compound);
+        $('chkDailyLoss').checked = Boolean(c.pause_on_daily_loss);
+      }
+
+      async function pushConfig(patch) {
+        appState.config = { ...appState.config, ...patch };
+        syncConfigToInputs();
+        if (appState.liveOnline) {
+          try { await apiPost('/api/config', appState.config); } catch (_) {}
+        }
+        renderAll();
+      }
+
+      function setTab(tab) {
+        appState.tab = tab;
+        document.querySelectorAll('.tab-view').forEach((el) => el.classList.toggle('hidden', el.id !== `view-${tab}`));
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          const act = b.dataset.tab === tab;
+          b.className = act ? 'nav-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ff1e42] text-white transition' : 'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+        });
+        document.querySelectorAll('.mob-btn').forEach((b) => {
+          const act = b.dataset.tab === tab;
+          b.className = act ? 'mob-btn py-2 rounded-xl bg-[#ff1e42]/20 text-[#ff4d6d] transition' : 'mob-btn py-2 rounded-xl text-zinc-500 hover:text-white transition';
+        });
+        requestAnimationFrame(renderAll);
+      }
+
+      /* ==================== EVENT BINDINGS ==================== */
+      document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+      document.querySelectorAll('.asset-btn').forEach((b) => b.addEventListener('click', () => {
+        const a = b.dataset.asset;
+        if (!appState.liveOnline) initSimAsset(a);
+        pushConfig({ asset: a });
+        toast(`Switched asset to ${a}`, 'info');
+      }));
+
+      document.querySelectorAll('.preset-card').forEach((b) => b.addEventListener('click', () => {
+        const key = b.dataset.preset;
+        if (!PRESETS[key]) return;
+        pushConfig(PRESETS[key]);
+        toast(`Applied Preset: ${key}`, 'ok');
+      }));
+
+      $('btnToggleBot').addEventListener('click', async () => {
+        if (appState.liveOnline) {
+          try {
+            await apiPost(appState.running ? '/api/stop' : '/api/start');
+            toast(appState.running ? 'Bot Stopped' : 'PHANTOM v20.0 STARTED', 'ok');
+          } catch (_) { toast('Bridge error', 'err'); }
+        } else {
+          appState.running = !appState.running;
+          appState.engine_status = appState.running ? 'SIM PHANTOM v20.0 LIVE — OMNI HIGH-WR ARMED' : 'SIM ENGINE PAUSED';
+          addLocalLog(appState.running ? 'SIM PHANTOM v20.0 STARTED' : 'SIM Engine STOPPED', appState.running ? 'OK' : 'WARN');
+          renderAll();
+        }
+      });
+
+      $('btnManualBuy').addEventListener('click', async () => {
+        if (appState.liveOnline) { await apiPost('/api/manual', { side: 'BUY' }); toast('Manual BUY Burst sent', 'ok'); }
+        else { simFireBurst('BUY', appState.config.burst_size || 2, appState.signal.eff_lot || 0.01, 'MAN'); renderAll(); }
+      });
+
+      $('btnManualSell').addEventListener('click', async () => {
+        if (appState.liveOnline) { await apiPost('/api/manual', { side: 'SELL' }); toast('Manual SELL Burst sent', 'err'); }
+        else { simFireBurst('SELL', appState.config.burst_size || 2, appState.signal.eff_lot || 0.01, 'MAN'); renderAll(); }
+      });
+
+      $('btnFlipNow').addEventListener('click', async () => {
+        if (appState.liveOnline) {
+          const r = await apiPost('/api/flip');
+          toast(r.ok ? `Flipped to ${r.new_side}` : (r.message || 'No open position'), r.ok ? 'ok' : 'err');
+        } else if (appState.positions.length) {
+          const newSide = appState.positions[0].side === 'BUY' ? 'SELL' : 'BUY';
+          simCloseBatch(false, `MANUAL FLIP->${newSide}`);
+          simFireBurst(newSide, appState.config.burst_size || 2, appState.signal.eff_lot || 0.01, 'FLIP');
+          appState.daily.flips++;
+          renderAll();
+        }
+      });
+
+      $('btnHarvestGreen').addEventListener('click', async () => {
+        if (appState.liveOnline) { await apiPost('/api/harvest_green'); toast('Harvested green tickets', 'ok'); }
+        else { simCloseBatch(true, 'SWEEP GREEN'); renderAll(); }
+      });
+
+      $('btnCloseAll').addEventListener('click', async () => {
+        if (appState.liveOnline) { await apiPost('/api/close_all'); toast('Kill Switch executed', 'err'); }
+        else { simCloseBatch(false, 'KILL SWITCH'); renderAll(); }
+      });
+
+      $('positionsBody').addEventListener('click', async (e) => {
+        const tk = Number(e.target?.dataset?.closeTk);
+        if (!tk) return;
+        if (appState.liveOnline) {
+          await apiPost('/api/close_ticket', { ticket: tk });
+        } else {
+          const idx = appState.positions.findIndex((p) => p.ticket === tk);
+          if (idx !== -1) {
+            const p = appState.positions.splice(idx, 1)[0];
+            appState.account.balance = r2(appState.account.balance + p.pnl);
+            appState.daily.realized_pnl = r2(appState.daily.realized_pnl + p.pnl);
+            addLocalLog(`Closed #${tk} (${p.pnl >= 0 ? '+' : ''}$${p.pnl.toFixed(2)})`, p.pnl >= 0 ? 'OK' : 'ERR');
+            renderAll();
+          }
+        }
+      });
+
+      $('btnSyncConfig').addEventListener('click', () => {
+        pushConfig({
+          lot_size: Math.max(0.01, parseFloat($('cfgLot').value) || 0.01),
+          burst_size: Math.max(1, parseInt($('cfgBurst').value, 10) || 2),
+          addon_burst_size: Math.max(1, parseInt($('cfgAddon').value, 10) || 3),
+          max_tickets: Math.max(2, parseInt($('cfgMaxTk').value, 10) || 14),
+          basket_tp_usd: Math.max(0.5, parseFloat($('cfgTp').value) || 1.85),
+          zero_red_arm_pct: Math.max(25, Math.min(80, parseInt($('cfgZeroRed').value, 10) || 36)),
+          flip_loss_usd: Math.max(1.0, parseFloat($('cfgFlipLoss').value) || 1.90),
+          max_basket_loss_usd: Math.max(1.2, parseFloat($('cfgHardSl').value) || 2.40),
+          cluster_step_price: Math.max(0.12, parseFloat($('cfgStepPx').value) || 0.22),
+          daily_max_loss_usd: Math.max(5, parseFloat($('cfgDailyLoss').value) || 20.0),
+          min_confluence: Math.max(55, Math.min(92, parseInt($('cfgMinConf').value, 10) || 70)),
+          compound_step_usd: Math.max(25, parseFloat($('cfgCompBase').value) || 100.0),
+          instant_flip_enabled: $('chkInstantFlip').checked,
+          continuous_wave_stack: $('chkContStack').checked,
+          auto_compound: $('chkAutoComp').checked,
+          pause_on_daily_loss: $('chkDailyLoss').checked,
+        });
+        toast('Configuration synced!', 'ok');
+      });
+
+      $('btnSaveBridge').addEventListener('click', () => {
+        const url = $('inpBridgeUrl').value.trim() || 'http://127.0.0.1:8000';
+        appState.bridgeUrl = url;
+        try { localStorage.setItem(BRIDGE_STORAGE_KEY, url); } catch (_) {}
+        toast(`Saved Bridge URL: ${url}`, 'ok');
+        pollBridgeState();
+      });
+
+      $('btnResetSim').addEventListener('click', () => {
+        if (appState.liveOnline) { toast('Live MT5 connected — SIM reset disabled.', 'info'); return; }
+        appState.account = { ...appState.account, balance: 100.0, equity: 100.0 };
+        appState.daily = { realized_pnl: 0, wins: 0, losses: 0, sweeps: 0, flips: 0, clusters_fired: 0, rolling_harvests: 0, best_sweep: 0, gross_win: 0, gross_loss: 0 };
+        appState.positions = [];
+        appState.journal = [];
+        appState.equity_curve = [{ ts: 'START', eq: 100.0 }];
+        toast('SIM Account reset to $100.00', 'ok');
+        renderAll();
+      });
+
+      /* ==================== BOOT ==================== */
+      $('inpBridgeUrl').value = appState.bridgeUrl;
+      initSimAsset('XAUUSD');
+      syncConfigToInputs();
+      setTab('terminal');
+      addLocalLog('SKIDO PHANTOM v20.0 Omni-Regime High-WR Flip Engine Ready', 'OK');
+      renderAll();
+
+      window.addEventListener('resize', () => requestAnimationFrame(renderAll));
+      setInterval(pollBridgeState, 160);
+      setInterval(stepSimulator, 180);
+    })();
+  </script>
+</body>
+</html>

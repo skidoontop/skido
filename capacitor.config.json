@@ -1,0 +1,13 @@
+{
+  "appId": "com.skido.phantom.v20",
+  "appName": "SKIDO PHANTOM",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#050507"
+  }
+}
