@@ -1,0 +1,45 @@
+name: Build Free SKIDO PHANTOM v20 APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Capacitor Dependencies
+        run: npm install
+
+      - name: Generate & Sync Android Project
+        run: |
+          npx cap add android
+          npx cap sync android
+          python3 patch_android.py
+
+      - name: Compile Installable Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload SKIDO-PHANTOM-v20-APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SKIDO-PHANTOM-v20-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
